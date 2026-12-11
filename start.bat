@@ -2,6 +2,8 @@
 chcp 65001 >nul
 cd /d "%~dp0"
 title business card system
+rem packaged by pack.ps1: Python and packages are included, nothing to install
+if exist "python\python.exe" goto bundled
 rem installed-N.ok: N goes up whenever requirements.txt changes, so an older install gets the new packages
 if exist ".venv\installed-2.ok" goto run
 
@@ -16,6 +18,11 @@ echo ok> ".venv\installed-2.ok"
 
 :run
 ".venv\Scripts\python.exe" -m app
+pause
+exit /b 0
+
+:bundled
+"python\python.exe" -m app
 pause
 exit /b 0
 
