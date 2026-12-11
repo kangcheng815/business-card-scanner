@@ -8,3 +8,4 @@ settings.json
 training/.venv/
 training/work/
 .venv-linux/
+dist/
