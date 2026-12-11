@@ -1,7 +1,6 @@
 fastapi==0.165.0
 uvicorn[standard]==0.54.0
 python-multipart==0.0.34
-itsdangerous==2.2.0
 pymupdf==2.2
 pillow==13.0.0
 pillow-heif==1.9.0
