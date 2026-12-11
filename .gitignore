@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+data/
+tests/samples/
+tests/demo-data/
+settings.json
+.pytest_cache/
+training/.venv/
+training/work/
+.venv-linux/

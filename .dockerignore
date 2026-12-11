@@ -1,0 +1,12 @@
+.venv/
+.venv-linux/
+data/
+tests/
+training/
+.pytest_cache/
+.claude/
+**/__pycache__/
+settings.json
+*.md
+start.bat
+start.sh

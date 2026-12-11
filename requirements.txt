@@ -1,0 +1,20 @@
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+python-multipart==0.0.34
+itsdangerous==2.2.0
+pymupdf==2.2
+pillow==13.0.0
+pillow-heif==1.9.0
+opencv-python-headless==5.1.0.95
+numpy==2.4.6
+onnxruntime==1.32.0
+# OCR on any OS (NAS / Docker / Linux / Windows): RapidOCR, model files are inside the package
+rapidocr==3.10.0
+# Windows built-in OCR: only installed on Windows
+winrt-runtime==4.2.1; sys_platform == "win32"
+winrt-Windows.Media.Ocr==4!10.0.28000.2957; sys_platform == "win32"
+winrt-Windows.Graphics.Imaging==4!10.0.28000.2957; sys_platform == "win32"
+winrt-Windows.Storage.Streams==4!10.0.28000.2957; sys_platform == "win32"
+winrt-Windows.Globalization==4!10.0.28000.2957; sys_platform == "win32"
+winrt-Windows.Foundation==4!10.0.28000.2957; sys_platform == "win32"
+winrt-Windows.Foundation.Collections==4!10.0.28000.2957; sys_platform == "win32"

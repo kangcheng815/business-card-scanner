@@ -1,0 +1,5 @@
+{
+  "port": 8000,
+  "inbox_dir": "./Scans/business_card_inbox",
+  "data_dir": "./data"
+}

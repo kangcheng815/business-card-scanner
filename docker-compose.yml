@@ -1,0 +1,20 @@
+# 名片整理系統：NAS 用。
+# Synology：Container Manager →「專案」→「新增」→ 路徑選這個資料夾 → 來源選「使用現有的 docker-compose.yml」→ 建置。
+# 其他 NAS / Linux：在這個資料夾執行  docker compose up -d --build
+services:
+  cards:
+    build: .
+    image: business-cards:latest
+    container_name: business-cards
+    restart: unless-stopped
+    ports:
+      - "8000:8000"          # 左邊是同事開網頁用的埠號，被占用就改左邊（例如 "8080:8000"）
+    environment:
+      TZ: Asia/Taipei
+      # 管理頁上顯示的掃描資料夾位置，改成同事在網路上看到的共用資料夾路徑
+      CARDS_INBOX_DISPLAY: "這個資料夾裡的 data/inbox"
+    volumes:
+      # 資料庫、名片圖、原始檔。從 Windows 搬過來：把舊的 data 資料夾整個放在這裡即可
+      - ./data:/app/data
+      # 想讓印表機「掃描到資料夾」存到別的 NAS 共用資料夾：取消下一行的 # 並改左邊的路徑
+      # - /volume1/scan/名片:/app/data/inbox
