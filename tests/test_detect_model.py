@@ -103,3 +103,18 @@ def test_broken_model_file_falls_back_to_classic(tmp_path, monkeypatch):
     assert dbg[-1][1] != "model"
     assert not cardnet.available()  # remembered: not loaded again for every page
     assert len(detect.detect_quads(table)) == 3
+
+
+@pytest.mark.parametrize("rows,cols,found", [(5, 2, 10), (1, 2, 0)])
+def test_tight_crop_without_background(monkeypatch, rows, cols, found):
+    """Cards filling a picture with a dark border: only the model can see them (a couple of boxes
+    are not enough to believe it)."""
+    img = np.full((rows * 300, cols * 500, 3), 40, np.uint8)
+
+    def boxes(_img, s, _blur):
+        return [np.float32([[c, r], [c + 1, r], [c + 1, r + 1], [c, r + 1]]) * (500 * s, 300 * s)
+                for r in range(rows) for c in range(cols)]
+
+    monkeypatch.setattr(detect, "_model_quads", lambda *a: [np.float32(q) for q in boxes(*a)])
+    assert len(detect.detect_quads(img)) == found
+

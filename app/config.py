@@ -28,6 +28,7 @@ INBOX_DIR = _dir(_get("inbox_dir", DATA_DIR / "inbox"))
 INBOX_DISPLAY = str(_get("inbox_display", ""))
 HOST = str(_get("host", "0.0.0.0"))
 PORT = int(_get("port", 8000))
+PUBLIC_URL = str(_get("public_url", ""))
 # auto: Windows OCR when it works on this machine, otherwise RapidOCR (NAS / Docker / Linux). See ocr.py.
 OCR_ENGINE = str(_get("ocr_engine", "auto")).strip().lower()
 OCR_PRIMARY = str(_get("ocr_primary", "zh-Hant-TW"))

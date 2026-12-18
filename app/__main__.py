@@ -6,7 +6,7 @@ import socket
 
 import uvicorn
 
-from . import config
+from . import config, net
 from .main import create_app
 
 
@@ -32,6 +32,7 @@ def main() -> None:
     print("=" * 60)
     print(" system started")
     print(f"  local:   http://localhost:{config.PORT}")
+    print(f"  name :{net.urls()['name']}")
     for ip in lan_addresses():
         print(f"  same network : http://{ip}:{config.PORT}")
     print(f"  scan folder: {config.INBOX_DIR}")

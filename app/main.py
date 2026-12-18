@@ -19,7 +19,9 @@ from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import config, contacts, db, ingest, ocr, review, worker
+import io
+import segno
+from . import config, contacts, db, ingest, net, ocr, review, worker
 
 log = logging.getLogger("cards")
 STATIC = Path(__file__).parent / "static"
@@ -368,4 +370,11 @@ def _routes(app: FastAPI) -> None:
             "inbox_dir": config.INBOX_DISPLAY or str(config.INBOX_DIR),
             "ocr_problem": getattr(request.app.state, "ocr_problem", ""),
             "ocr_engine": ocr.label(),
+            "urls": net.urls(),
         }
+
+    @app.get("/api/qr.svg")
+    def qr():
+        buf = io.BytesIO()
+        segno.make(net.urls()["phone"]).save(buf, kind="svg", scale=5, light="white")
+        return Response(buf.getvalue(), media_type="image/svg+xml", headers={"Cache-Control": "no-cache"})

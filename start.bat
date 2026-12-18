@@ -5,7 +5,7 @@ title business card system
 rem packaged by pack.ps1: Python and packages are included, nothing to install
 if exist "python\python.exe" goto bundled
 rem installed-N.ok: N goes up whenever requirements.txt changes, so an older install gets the new packages
-if exist ".venv\installed-2.ok" goto run
+if exist ".venv\installed-3.ok" goto run
 
 echo install: First-time setup (or incomplete previous installation): Setting up Python environment and installing packages, which may take 3-10 minutes...
 if not exist ".venv\Scripts\python.exe" (
@@ -14,7 +14,7 @@ if not exist ".venv\Scripts\python.exe" (
 if not exist ".venv\Scripts\python.exe" goto fail
 ".venv\Scripts\python.exe" -m pip install --upgrade pip || goto fail
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt -c constraints.txt || goto fail
-echo ok> ".venv\installed-2.ok"
+echo ok> ".venv\installed-3.ok"
 
 :run
 ".venv\Scripts\python.exe" -m app

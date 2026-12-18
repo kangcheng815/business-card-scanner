@@ -721,7 +721,11 @@ async function viewAdmin() {
           <span class="spacer"></span><button class="small" data-restore="${c.id}">還原</button></div>`).join('') || '<p class="hint">沒有</p>'}
       </div>
       <div class="panel">
-        <h3>掃描資料夾</h3>
+        <h3>讓同事和手機連線</h3>
+        <p class="hint">電腦：<code>${esc(state.stats.urls?.name)}</code><br>
+          手機：<code>${esc(state.stats.urls?.phone)}</code></p>
+        <img src="/api/qr.svg" alt="手機連線 QR code">
+        <h3 style="margin-top:16px">掃描資料夾</h3>
         <p class="hint">印表機「掃描到資料夾」存到這裡，系統會自動匯入：<br><code>${esc(state.stats.inbox_dir || '')}</code></p>
         <h3 style="margin-top:16px">資料備份</h3>
         <p class="hint">所有資料都在伺服器電腦的 <code>data</code> 資料夾（資料庫 cards.sqlite3 與名片圖片）。定期把整個資料夾複製到隨身碟或雲端即可備份。</p>

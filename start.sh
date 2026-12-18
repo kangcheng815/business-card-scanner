@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")"
 
 VENV=.venv-linux                 # 和 Windows 的 .venv 分開，整個資料夾在兩邊複製來複製去都不會互相弄壞
-MARK="$VENV/installed-2.ok"      # 數字和 start.bat 一樣：requirements.txt 改了就加一
+MARK="$VENV/installed-3.ok"      # 數字和 start.bat 一樣：requirements.txt 改了就加一
 
 if [ ! -f "$MARK" ]; then
   echo "First-time setup: installing python packages, which may take 3-10 minutes..."

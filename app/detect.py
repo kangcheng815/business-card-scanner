@@ -333,6 +333,17 @@ def _merge_model(boxes: list, model: list, scanner: bool, page_area: float) -> t
     return out, changed
 
 
+def _tiles_page(model: list, page_area: float) -> bool:
+    """Cards packed edge to edge and cropped tight: no background is left, so the classic maps
+    find nothing (and a dark card on the border makes it look unlike a scan). Trust the learned
+    finder only when its boxes look like that: several, equal-sized, apart, filling the picture."""
+    if len(model) < 4:
+        return False
+    areas = [cv2.contourArea(m) for m in model]
+    return (sum(areas) >= 0.8 * page_area and max(areas) <= 1.5 * min(areas)
+            and all(_inter(a, b) < 0.15 * min(areas) for i, a in enumerate(model) for b in model[:i]))
+
+
 def detect_quads(img: np.ndarray, debug: list | None = None, use_model: bool = True) -> list[np.ndarray]:
     """Card corner quads (tl, tr, br, bl) in ``img`` pixel coordinates, reading order."""
     H, W = img.shape[:2]
@@ -396,6 +407,8 @@ def detect_quads(img: np.ndarray, debug: list | None = None, use_model: bool = T
     mq = _model_quads(img, s, blur) if use_model else None
     if mq:
         boxes, changed = _merge_model(boxes, mq, is_scanner_page(img), float(h * w))
+        if not boxes and _tiles_page(mq, float(h * w)):
+            boxes, changed = [(m, True) for m in mq], len(mq)
         if changed:
             name = f"{name}+model" if chosen else "model"
         if debug is not None:
